@@ -1,15 +1,20 @@
 class Solution {
     public int findMin(int[] nums) {
-        int left = 0;
-        int right = nums.length-1;
+        int n = nums.length;
+        int low = 0;
+        int high = n-1;
+        int ans = 0;
 
-        while(left<right){
-            int mid = left+(right-left)/2;
-            if(nums[mid]>nums[right]){
-                left = mid + 1;
+        while(low<=high){
+            int guess = low + (high-low)/2;
+            if(nums[guess]>nums[n-1]){
+                low = guess + 1;
             }
-            else right=mid;
+            else{
+                ans = nums[guess];
+                high = guess - 1;
+            }
         }
-        return nums[left];
+        return ans;
     }
 }
