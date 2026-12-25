@@ -15,7 +15,7 @@ class Solution {
 
         int low = 1;
         int high = m*n;
-         int result = -1;
+         int result = 0;
         while(low<=high){
             int guess= low + (high-low)/2;
             int ans = find(m,n,guess);
