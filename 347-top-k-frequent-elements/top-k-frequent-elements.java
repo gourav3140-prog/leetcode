@@ -1,37 +1,37 @@
-
-
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> map = new HashMap<>();
 
-        // Step 1: Count frequency using HashMap
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        for (int num : nums) {
-            map.put(num, map.getOrDefault(num, 0) + 1);
+        for(int num:nums){
+            map.put(num,map.getOrDefault(num,0)+1);
         }
 
-        // Step 2: Create Min Heap
-        PriorityQueue<Integer> pq = new PriorityQueue<>(
-            (a, b) -> map.get(a) - map.get(b)
-        );
+        PriorityQueue<Integer> pq = new PriorityQueue<>((a,b)->map.get(a)-map.get(b));
 
-        // Step 3: Add elements into heap
-        for (int num : map.keySet()) {
-
-            pq.add(num);
-
-            if (pq.size() > k) {
-                pq.poll();
+        for(int num : map.keySet()){
+            if(pq.size()<k){
+                pq.add(num);
+                continue;
+            }
+            else{
+                if(map.get(num)>map.get(pq.peek())){
+                    pq.poll();
+                    pq.add(num);
+                }
+                else{
+                    continue;
+                }
             }
         }
 
-        // Step 4: Store k most frequent elements
-        int[] ans = new int[k];
-
-        for (int i = 0; i < k; i++) {
-            ans[i] = pq.poll();
+        int[] result = new int[k];
+        int i = 0;
+        while(!pq.isEmpty()){
+            result[i]=pq.peek();
+            pq.poll();
+            i++;
         }
 
-        return ans;
+        return result;
     }
 }
